@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dyo1hv2jdr2sy"]
+
+[ext_resource type="Script" uid="uid://bpn2g1nn0o24a" path="res://obstacle.gd" id="1_tmg2t"]
+[ext_resource type="Texture2D" uid="uid://clef4eg4of5a" path="res://Cactus.png" id="2_okqm8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tmg2t"]
+size = Vector2(24, 42)
+
+[node name="Cactus" type="Area2D" unique_id=220950421]
+script = ExtResource("1_tmg2t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=246289583]
+scale = Vector2(2, 2)
+texture = ExtResource("2_okqm8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=184640368]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_tmg2t")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1746033344]
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

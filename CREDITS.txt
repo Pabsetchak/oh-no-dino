@@ -1,0 +1,28 @@
+CREDITS - Oh-No Dino!
+
+ART
+- Dino sprite: "Dino Characters" by Arks (@ArksDigital)
+  https://arks.itch.io/dino-characters - licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- All other art (sky, city, clouds, ground, cactus, meteor, sword, hearts, dial) made by me.
+
+MUSIC
+- "Glitchy Battle" by 3xBlast
+  https://opengameart.org/content/glitchy-battle - licence CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  Both versions used unchanged.
+
+SOUND EFFECTS
+- "Lava loop" by Lamoot
+  https://opengameart.org/content/lava-loop - licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+  Converted from WAV to OGG.
+- "Lava splash" by qubodup
+  https://opengameart.org/content/lava-splash - licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+  Converted from FLAC to OGG.
+- All other sounds by Kenney (kenney.nl), licence CC0:
+  Impact Sounds, RPG Audio, Sci-Fi Sounds, Interface Sounds, Digital Audio.
+
+FONT
+- "Minecraft" font by Craftron Gaming
+  https://www.dafont.com/minecraft.font - listed as 100% Free.
+
+ENGINE
+- Made with Godot Engine. Licence: https://godotengine.org/license

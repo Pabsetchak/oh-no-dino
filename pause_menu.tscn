@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pause_menu.gd" id="1_pause"]
+[ext_resource type="FontFile" uid="uid://c1jnh5mwqvi60" path="res://fonts/Minecraft.ttf" id="2_font"]
+[ext_resource type="PackedScene" path="res://settings.tscn" id="3_settings"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_paused"]
+font = ExtResource("2_font")
+font_size = 64
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_pause")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Center" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -220.0
+offset_right = 200.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="Center"]
+layout_mode = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_paused")
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Center"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+text = "Resume"
+
+[node name="Settings" type="Button" parent="Center"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+
+[node name="Restart" type="Button" parent="Center"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
+[node name="Menu" type="Button" parent="Center"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[node name="Settings" parent="." instance=ExtResource("3_settings")]
+
+[connection signal="pressed" from="Center/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Center/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Center/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Center/Menu" to="." method="_on_menu_pressed"]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://disn54n1xuqj3"]
+
+[ext_resource type="Script" uid="uid://bke3dwk4cw4v7" path="res://note.gd" id="1_m01oh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tytq1"]
+radius = 40.0
+
+[node name="Note" type="Area2D" unique_id=622379963]
+script = ExtResource("1_m01oh")
+approach_time = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1318410073]
+shape = SubResource("CircleShape2D_tytq1")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

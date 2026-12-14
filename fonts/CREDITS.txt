@@ -1,0 +1,8 @@
+Minecraft.ttf - "Minecraft" font by Craftron Gaming
+  Licence: 100% Free (as listed on dafont)
+  Source: https://www.dafont.com/minecraft.font
+  Used for all text in the game.
+
+PixelifySans.ttf - Pixelify Sans by Stefie Justprince
+  Licence: SIL Open Font License 1.1 (OFL.txt)
+  Not used any more.

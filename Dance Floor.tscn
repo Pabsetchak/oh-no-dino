@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dss45qwuba7mn"]
+
+[ext_resource type="Script" uid="uid://by51sq6r5eenh" path="res://dance_floor.gd" id="1_c2esx"]
+[ext_resource type="PackedScene" uid="uid://disn54n1xuqj3" path="res://Note.tscn" id="2_m61k5"]
+
+[node name="DanceFloor" type="Node2D" unique_id=634688584 groups=["dance"]]
+script = ExtResource("1_c2esx")
+note_scene = ExtResource("2_m61k5")
+
+[node name="BeatTimer" type="Timer" parent="." unique_id=1687382351]
+autostart = true
+
+[connection signal="timeout" from="BeatTimer" to="." method="_on_beat_timer_timeout"]

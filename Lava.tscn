@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://vdf7qy51k327"]
+
+[ext_resource type="Script" uid="uid://dcwtnd3x7yx4y" path="res://lava.gd" id="1_hsnng"]
+
+[node name="Lava" type="Node2D" unique_id=11835292 groups=["lava"]]
+script = ExtResource("1_hsnng")
+
+[node name="Strip" type="ColorRect" parent="." unique_id=1883262690]
+offset_top = 596.0
+offset_right = 1280.0
+offset_bottom = 640.0
+mouse_filter = 2
+color = Color(1, 0.2901961, 0.10980392, 1)
+
+[node name="HeatBar" type="ProgressBar" parent="." unique_id=733879055]
+visible = false
+offset_left = 150.0
+offset_top = 500.0
+offset_right = 250.0
+offset_bottom = 514.0
+mouse_filter = 2
+max_value = 2.0
+show_percentage = false
+
+[node name="WarningTimer" type="Timer" parent="." unique_id=1862204753]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[node name="BurnTimer" type="Timer" parent="." unique_id=675513759]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="WarningTimer" to="." method="_on_warning_timer_timeout"]
+[connection signal="timeout" from="BurnTimer" to="." method="_on_burn_timer_timeout"]

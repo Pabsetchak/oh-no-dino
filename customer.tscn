@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://c7yy0fejsg5a6"]
+
+[ext_resource type="Script" uid="uid://bonr8pjgy2ey5" path="res://customer.gd" id="1_7tiyv"]
+
+[node name="Customer" type="CanvasLayer" unique_id=516879599 groups=["customer"]]
+script = ExtResource("1_7tiyv")
+
+[node name="Counter" type="Panel" parent="." unique_id=1435609501]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -120.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Counter" unique_id=584250937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Order" type="Label" parent="Counter/Box" unique_id=1991298128]
+layout_mode = 2
+
+[node name="Plate" type="Label" parent="Counter/Box" unique_id=212438273]
+layout_mode = 2
+
+[node name="Patience" type="ProgressBar" parent="Counter/Box" unique_id=54771747]
+layout_mode = 2
+mouse_filter = 2
+max_value = 8.0
+show_percentage = false
+
+[node name="Buttons" type="HBoxContainer" parent="Counter/Box" unique_id=2042962668]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Bun" type="Button" parent="Counter/Box/Buttons" unique_id=825101513]
+layout_mode = 2
+focus_mode = 0
+text = "Bun"
+
+[node name="Cheese" type="Button" parent="Counter/Box/Buttons" unique_id=795364934]
+layout_mode = 2
+focus_mode = 0
+text = "Cheese"
+
+[node name="Patty" type="Button" parent="Counter/Box/Buttons" unique_id=280607843]
+layout_mode = 2
+focus_mode = 0
+text = "Patty"
+
+[node name="Sauce" type="Button" parent="Counter/Box/Buttons" unique_id=406086576]
+layout_mode = 2
+focus_mode = 0
+text = "Sauce"
+
+[node name="Pizza Base" type="Button" parent="Counter/Box/Buttons" unique_id=257706675]
+layout_mode = 2
+focus_mode = 0
+text = "Pizza Base"

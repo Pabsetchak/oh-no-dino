@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported builds (they go on itch, not in the code)
+/Export/
+
+# Old font with an unknown licence; the game no longer uses it
+IsaacGame.ttf
+IsaacGame.ttf.import

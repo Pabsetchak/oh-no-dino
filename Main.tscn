@@ -1,0 +1,393 @@
+[gd_scene format=3 uid="uid://gnlrgf21upch"]
+
+[ext_resource type="Script" uid="uid://b5dvhjcc7mpqk" path="res://main.gd" id="1_r0du0"]
+[ext_resource type="PackedScene" uid="uid://dyo1hv2jdr2sy" path="res://Cactus.tscn" id="2_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://dpft7ess6ig5k" path="res://Scenes/dino.tscn" id="2_r0du0"]
+[ext_resource type="PackedScene" uid="uid://c1ky6kpsy3ty1" path="res://Bird.tscn" id="3_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://dunqm541clwyu" path="res://sword.tscn" id="4_lgr22"]
+[ext_resource type="Script" uid="uid://c4df8npdl7c78" path="res://game_over.gd" id="5_fos0i"]
+[ext_resource type="PackedScene" uid="uid://tu5jaq7x582m" path="res://Meteor.tscn" id="5_trn2v"]
+[ext_resource type="PackedScene" uid="uid://vdf7qy51k327" path="res://Lava.tscn" id="6_03owx"]
+[ext_resource type="PackedScene" uid="uid://plwpky3t63wd" path="res://QTE.tscn" id="7_wkp8b"]
+[ext_resource type="PackedScene" uid="uid://dss45qwuba7mn" path="res://Dance Floor.tscn" id="8_20pc6"]
+[ext_resource type="PackedScene" uid="uid://c7yy0fejsg5a6" path="res://customer.tscn" id="9_5vvyt"]
+[ext_resource type="Texture2D" uid="uid://bhykhs51jf44p" path="res://sky_backing.png" id="13_fpfj3"]
+[ext_resource type="Texture2D" uid="uid://b4k2wpvi3qqm2" path="res://dits.png" id="14_fpfj3"]
+[ext_resource type="Texture2D" uid="uid://qlmsduhcq8tr" path="res://sky_cloud2.png" id="14_sc1dx"]
+[ext_resource type="Texture2D" uid="uid://b5da657guwle6" path="res://sky_cloud1.png" id="15_kjvhd"]
+[ext_resource type="Texture2D" uid="uid://cv2vyne0y5m3q" path="res://sky-city.png" id="16_5tuhn"]
+[ext_resource type="Texture2D" uid="uid://b8tgonxacg2ic" path="res://heart_drain_animation.png" id="17_5tuhn"]
+[ext_resource type="Texture2D" uid="uid://bt7xfw44hx4jh" path="res://empty_heart.png" id="18_2gh4u"]
+[ext_resource type="Texture2D" uid="uid://bpiuw6ivk7yrt" path="res://heart.png" id="19_devvj"]
+[ext_resource type="Script" uid="uid://c3wj3w6wtuooo" path="res://dial.gd" id="20_3b0ty"]
+[ext_resource type="FontFile" uid="uid://c1jnh5mwqvi60" path="res://fonts/Minecraft.ttf" id="21_bg4s2"]
+[ext_resource type="Texture2D" uid="uid://dpg8yguo6psww" path="res://clock_backing.png" id="22_hhcpw"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tytq1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b0ty"]
+atlas = ExtResource("17_5tuhn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg4s2"]
+atlas = ExtResource("17_5tuhn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhcpw"]
+atlas = ExtResource("17_5tuhn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxvw5"]
+atlas = ExtResource("17_5tuhn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrxkg"]
+atlas = ExtResource("17_5tuhn")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqvbp"]
+atlas = ExtResource("17_5tuhn")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hri7i"]
+atlas = ExtResource("18_2gh4u")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3rk5"]
+atlas = ExtResource("19_devvj")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tytq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b0ty")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bg4s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhcpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxvw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrxkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqvbp")
+}],
+"loop": 0,
+"name": &"drain",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hri7i")
+}],
+"loop": 0,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3rk5")
+}],
+"loop": 1,
+"name": &"full",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tytq1"]
+font = ExtResource("21_bg4s2")
+font_size = 16
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font = ExtResource("21_bg4s2")
+font_size = 32
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_time"]
+font = ExtResource("21_bg4s2")
+font_size = 24
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rank"]
+font = ExtResource("21_bg4s2")
+font_size = 128
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_stats"]
+font = ExtResource("21_bg4s2")
+font_size = 32
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_note"]
+font = ExtResource("21_bg4s2")
+font_size = 24
+font_color = Color(0.85, 0.85, 0.85, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_over"]
+font = ExtResource("21_bg4s2")
+font_size = 48
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6lb3e"]
+font = ExtResource("21_bg4s2")
+font_size = 64
+font_color = Color(0.7033014, 0, 0.1000346, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D" unique_id=2044642676]
+script = ExtResource("1_r0du0")
+event_scenes = Array[PackedScene]([ExtResource("2_cm0pq"), ExtResource("3_3dxm6"), ExtResource("4_lgr22")])
+chaos_scenes = Array[PackedScene]([ExtResource("5_trn2v"), ExtResource("6_03owx"), ExtResource("7_wkp8b"), ExtResource("8_20pc6"), ExtResource("9_5vvyt")])
+
+[node name="Sky" type="Sprite2D" parent="." unique_id=106322602]
+scale = Vector2(2, 2)
+texture = ExtResource("13_fpfj3")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="." unique_id=1382854314]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-40, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Clouds" unique_id=139924263]
+position = Vector2(0, 40)
+scale = Vector2(2, 2)
+texture = ExtResource("14_sc1dx")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Clouds" unique_id=1992195354]
+position = Vector2(1280, 300)
+scale = Vector2(2, 2)
+texture = ExtResource("14_sc1dx")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Clouds" unique_id=311319556]
+position = Vector2(640, 150)
+scale = Vector2(2, 2)
+texture = ExtResource("14_sc1dx")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Clouds" unique_id=304289486]
+position = Vector2(1050, 265)
+scale = Vector2(2, 2)
+texture = ExtResource("15_kjvhd")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Clouds" unique_id=1594881909]
+position = Vector2(890, 20)
+scale = Vector2(2, 2)
+texture = ExtResource("14_sc1dx")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Clouds" unique_id=1300796654]
+position = Vector2(348, 60)
+scale = Vector2(2, 2)
+texture = ExtResource("15_kjvhd")
+
+[node name="City" type="Parallax2D" parent="." unique_id=1858169277]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-100, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="City" unique_id=1705194416]
+modulate = Color(0.4392157, 1, 1, 0.45882353)
+position = Vector2(0, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("16_5tuhn")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1221244756]
+position = Vector2(0, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=822535002]
+shape = SubResource("WorldBoundaryShape2D_tytq1")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1488934244]
+repeat_size = Vector2(256, 0)
+autoscroll = Vector2(-500, 0)
+repeat_times = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=489235650]
+texture = ExtResource("14_fpfj3")
+centered = false
+offset = Vector2(0, 600)
+
+[node name="Dino" parent="." unique_id=116767713 instance=ExtResource("2_r0du0")]
+position = Vector2(200, 560)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=90644274]
+wait_time = 1.5
+autostart = true
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=13293519]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("5_fos0i")
+
+[node name="Dim" type="ColorRect" parent="GameOver"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Box" type="VBoxContainer" parent="GameOver"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="GameOver/Box"]
+layout_mode = 2
+text = "GAME OVER!"
+label_settings = SubResource("LabelSettings_over")
+horizontal_alignment = 1
+
+[node name="Rank" type="Label" parent="GameOver/Box"]
+layout_mode = 2
+text = "SS"
+label_settings = SubResource("LabelSettings_rank")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="GameOver/Box"]
+layout_mode = 2
+text = "Reached level 1
+Score: 0
+Time: 0 s"
+label_settings = SubResource("LabelSettings_stats")
+horizontal_alignment = 1
+
+[node name="ParryNote" type="Label" parent="GameOver/Box"]
+layout_mode = 2
+text = "Parry everything was on"
+label_settings = SubResource("LabelSettings_note")
+horizontal_alignment = 1
+
+[node name="Keys" type="Label" parent="GameOver/Box"]
+layout_mode = 2
+text = "Space: play again     Esc: main menu"
+label_settings = SubResource("LabelSettings_note")
+horizontal_alignment = 1
+
+[node name="Events" type="Node2D" parent="." unique_id=1751605860]
+
+[node name="LevelTimer" type="Timer" parent="." unique_id=246969311]
+wait_time = 20.0
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=304586586]
+
+[node name="Stats" type="VBoxContainer" parent="HUD" unique_id=404885143]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 316.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Hearts" type="HBoxContainer" parent="HUD/Stats" unique_id=478330421]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Control" type="Control" parent="HUD/Stats/Hearts" unique_id=433462990]
+process_mode = 3
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HUD/Stats/Hearts/Control" unique_id=120280445]
+position = Vector2(24, 24)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_tytq1")
+animation = &"full"
+
+[node name="Control2" type="Control" parent="HUD/Stats/Hearts" unique_id=749823163]
+process_mode = 3
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HUD/Stats/Hearts/Control2" unique_id=348041096]
+position = Vector2(24, 24)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_tytq1")
+animation = &"full"
+
+[node name="Control3" type="Control" parent="HUD/Stats/Hearts" unique_id=256436470]
+process_mode = 3
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HUD/Stats/Hearts/Control3" unique_id=1002995854]
+position = Vector2(24, 24)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_tytq1")
+animation = &"full"
+
+[node name="ScoreLabel" type="Label" parent="HUD/Stats" unique_id=1366817709]
+layout_mode = 2
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_score")
+
+[node name="TimeLabel" type="Label" parent="HUD/Stats" unique_id=802764057]
+layout_mode = 2
+text = "Time: 0"
+label_settings = SubResource("LabelSettings_time")
+
+[node name="Dial" type="Node2D" parent="HUD" unique_id=1621854344]
+position = Vector2(1180, 100)
+script = ExtResource("20_3b0ty")
+style = SubResource("LabelSettings_tytq1")
+
+[node name="face" type="Sprite2D" parent="HUD/Dial" unique_id=1886937346]
+scale = Vector2(2, 2)
+texture = ExtResource("22_hhcpw")
+
+[node name="Numbers" type="Node2D" parent="HUD/Dial" unique_id=197551042]
+
+[node name="Line2D" type="Line2D" parent="HUD/Dial/Numbers" unique_id=576836986]
+points = PackedVector2Array(0, 0, 0, -45)
+width = 6.0
+default_color = Color(0.7803668, 0, 0.02723902, 1)
+
+[node name="Eleven" type="Label" parent="HUD/Dial" unique_id=494146263]
+modulate = Color(1, 1, 1, 0)
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+text = "11"
+label_settings = SubResource("LabelSettings_6lb3e")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chaos" type="Node2D" parent="." unique_id=2095753204]
+
+[node name="ChaosTimer" type="Timer" parent="." unique_id=472762393]
+wait_time = 3.0
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=979531564]
+anchor_mode = 0
+
+[connection signal="died" from="Dino" to="." method="_on_dino_died"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="LevelTimer" to="." method="_on_level_timer_timeout"]
+[connection signal="timeout" from="ChaosTimer" to="." method="_on_chaos_timer_timeout"]

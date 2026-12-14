@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://plwpky3t63wd"]
+
+[ext_resource type="Script" uid="uid://cgj7f3ofitamc" path="res://qte.gd" id="1_j4cr4"]
+
+[node name="QTE" type="CanvasLayer" unique_id=880858482 groups=["qte"]]
+script = ExtResource("1_j4cr4")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=936963608]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -48.0
+offset_right = 150.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Box" unique_id=809034377]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeBar" type="ProgressBar" parent="Box" unique_id=1660324902]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 3.0
+show_percentage = false
