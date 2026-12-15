@@ -2,9 +2,6 @@
 .godot/
 /android/
 
-# Exported builds (they go on itch, not in the code)
+# Exported builds
 /Export/
 
-# Old font with an unknown licence; the game no longer uses it
-IsaacGame.ttf
-IsaacGame.ttf.import
