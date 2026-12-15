@@ -1,5 +1,4 @@
-Where every sound in this folder came from (downloaded 2026-12-13).
-None of these were made with AI.
+Where every sound in this folder came from
 
 KENNEY (kenney.nl) - licence CC0 (public domain, credit optional but kind)
   Impact Sounds    https://kenney.nl/assets/impact-sounds
@@ -20,7 +19,7 @@ OPENGAMEART - licence CC-BY 3.0 (CREDIT REQUIRED)
   music/battle_dirty.ogg https://opengameart.org/content/glitchy-battle
                          Originals: Battle_0.ogg and "Battle dirty.ogg", unchanged.
 
-FILE -> ORIGINAL NAME (pack)
+FILE -> ORIGINAL NAME
   level/level_up.ogg        powerUp2.ogg (Digital Audio)
   level/level_up_alt.ogg    phaserUp3.ogg (Digital Audio)
   level/level_11.ogg        zapThreeToneUp.ogg (Digital Audio)
